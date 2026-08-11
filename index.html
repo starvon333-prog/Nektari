@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ნექტარი - რესტორანი | Nektari Restaurant</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=BPG+Banner+GEL:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #8B0000; 
+            --secondary-color: #D4AF37; 
+            --dark-bg: #111111;
+            --light-bg: #F9F6F0;
+            --text-color: #333333;
+            --white: #FFFFFF;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body { font-family: 'Poppins', 'BPG Banner GEL', sans-serif; background-color: var(--light-bg); color: var(--text-color); line-height: 1.6; }
+
+        header { position: fixed; top: 0; left: 0; width: 100%; background: rgba(17, 17, 17, 0.95); backdrop-filter: blur(10px); z-index: 1000; border-bottom: 2px solid var(--secondary-color); }
+
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; }
+
+        .logo { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--secondary-color); font-weight: 700; letter-spacing: 2px; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+
+        .logo span { color: var(--white); }
+
+        .nav-menu { display: flex; list-style: none; gap: 25px; align-items: center; }
+
+        .nav-menu a { color: var(--white); text-decoration: none; font-weight: 500; transition: color 0.3s; font-size: 15px; }
+
+        .nav-menu a:hover { color: var(--secondary-color); }
+
+        .lang-switcher { display: flex; gap: 8px; }
+
+        .lang-btn { background: transparent; border: 1px solid var(--secondary-color); color: var(--secondary-color); padding: 5px 10px; cursor: pointer; border-radius: 4px; font-size: 12px; font-weight: 600; transition: all 0.3s; }
+
+        .lang-btn.active, .lang-btn:hover { background: var(--secondary-color); color: var(--dark-bg); }
+
+        .hero { height: 100vh; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: var(--white); padding: 0 20px; position: relative; }
+
+        .hero::after { content: ''; position: absolute; top: 20px; left: 20px; right: 20px; bottom: 20px; border: 2px dashed rgba(212, 175, 55, 0.4); pointer-events: none; }
+
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 56px; color: var(--secondary-color); margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.7); }
+
+        .hero p { font-size: 20px; max-width: 600px; margin-bottom: 30px; font-weight: 300; }
+
+        .btn { background: var(--secondary-color); color: var(--dark-bg); padding: 12px 30px; border-radius: 30px; text-decoration: none; font-weight: 600; transition: transform 0.3s, background 0.3s; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3); }
+
+        .btn:hover { transform: translateY(-3px); background: #e6c555; }
+
+        .menu-section { max-width: 1100px; margin: 80px auto; padding: 0 20px; }
+
+        .section-title { text-align: center; font-family: 'Playfair Display', serif; font-size: 38px; color: var(--primary-color); margin-bottom: 10px; position: relative; }
+
+        .section-title::after { content: '♦ ♦ ♦'; display: block; color: var(--secondary-color); font-size: 16px; margin-top: 10px; letter-spacing: 5px; }
+
+        .category-tabs { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin: 40px 0; }
+
+        .cat-btn { background: var(--white); border: 1px solid #ddd; padding: 10px 20px; border-radius: 25px; cursor: pointer; font-weight: 500; transition: all 0.3s; color: var(--text-color); }
+
+        .cat-btn.active, .cat-btn:hover { background: var(--primary-color); color: var(--white); border-color: var(--primary-color); }
+
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+
+        .menu-item { background: var(--white); padding: 20px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; border-left: 4px solid var(--secondary-color); transition: transform 0.3s; }
+
+        .menu-item:hover { transform: translateY(-5px); }
+
+        .item-name { font-weight: 600; font-size: 17px; color: var(--text-color); }
+
+        .item-price { font-weight: 700; color: var(--primary-color); font-size: 18px; }
+
+        .info-section { background: var(--dark-bg); color: var(--white); padding: 80px 20px; text-align: center; }
+
+        .info-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; }
+
+        .info-card i { font-size: 36px; color: var(--secondary-color); margin-bottom: 20px; }
+
+        .info-card h3 { font-size: 20px; margin-bottom: 10px; font-family: 'Playfair Display', serif; }
+
+        .info-card p, .info-card a { color: #ccc; text-decoration: none; font-size: 15px; }
+
+        .info-card a:hover { color: var(--secondary-color); }
+
+        .map-link { display: inline-block; margin-top: 10px; color: var(--secondary-color) !important; font-weight: 600; }
+
+        footer { background: #090909; color: #777; text-align: center; padding: 20px; font-size: 14px; border-top: 1px solid #222; }
+
+        @media(max-width: 768px) { .nav-menu { display: none; } .hero h1 { font-size: 38px; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo"><i class="fas fa-wine-glass-alt"></i> NEKTARI <span>ნექტარი</span></a>
+            <ul class="nav-menu">
+                <li><a href="#menu" class="nav-menu-text">მენიუ</a></li>
+                <li><a href="#info" class="nav-menu-info">ინფორმაცია</a></li>
+                <li><a href="#contact" class="nav-menu-contact">კონტაქტი</a></li>
+            </ul>
+            <div class="lang-switcher">
+                <button class="lang-btn active" onclick="setLanguage('ka')">KA</button>
+                <button class="lang-btn" onclick="setLanguage('en')">EN</button>
+                <button class="lang-btn" onclick="setLanguage('ru')">RU</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1 class="hero-title">რესტორანი ნექტარი</h1>
+        <p class="hero-desc">აღმოაჩინეთ ქართული ტრადიციული სამზარეულოს უბადლო გემოები და გამორჩეული გარემო წყალტუბოში.</p>
+        <a href="#menu" class="btn hero-btn">მენიუს ნახვა</a>
+    </section>
+
+    <section id="menu" class="menu-section">
+        <h2 class="section-title menu-heading">ჩვენი მენიუ</h2>
+        
+        <div class="category-tabs">
+            <button class="cat-btn active" onclick="filterCategory('hot')">ცხელი კერძები</button>
+            <button class="cat-btn" onclick="filterCategory('cold')">ცივი კერძები</button>
+            <button class="cat-btn" onclick="filterCategory('pastry')">ცომეული</button>
+            <button class="cat-btn" onclick="filterCategory('drinks')">უალკოჰოლო სასმელები</button>
+            <button class="cat-btn" onclick="filterCategory('alcohol')">ალკოჰოლური სასმელები</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <section id="info" class="info-section">
+        <div class="info-grid">
+            <div class="info-card">
+                <i class="fas fa-clock"></i>
+                <h3 class="hours-title">სამუშაო საათები</h3>
+                <p>ყოველ დღე<br>დილის 10:00 - საღამოს 11:00</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3 class="address-title">მისამართი</h3>
+                <p>8JG2+R7X, წყალტუბო</p>
+                <a href="https://maps.google.com/?q=8JG2+R7X+Tskaltubo" target="_blank" class="map-link map-btn-text">Google Maps-ზე ნახვა <i class="fas fa-external-link-alt"></i></a>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-phone-alt"></i>
+                <h3 class="contact-title">დაგვიკავშირდით</h3>
+                <p><a href="tel:599686122">+995 599 68 61 22</a></p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Nektari Restaurant. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const menuData = {
+            hot: [
+                { name: { ka: "კარტოფილი მექსიკურად", en: "Mexican Potatoes", ru: "Картофель по-мексикански" }, price: "7.00 ₾" },
+                { name: { ka: "ომლეტი", en: "Omelette", ru: "Омлет" }, price: "7.00 ₾" },
+                { name: { ka: "შემწვარი კვერცხი", en: "Fried Eggs", ru: "Яичница" }, price: "5.00 ₾" },
+                { name: { ka: "კარტოფილი ოჯახურად", en: "Family Style Potatoes", ru: "Картофель по-домашнему" }, price: "7.00 ₾" },
+                { name: { ka: "ხაშლამა", en: "Khashlama", ru: "Хашлама" }, price: "20.00 ₾" },
+                { name: { ka: "კუპატი", en: "Kupati", ru: "Купати" }, price: "20.00 ₾" },
+                { name: { ka: "წიწილა ტაბაკა", en: "Tabaka Chicken", ru: "Цыпленок табака" }, price: "25.00 ₾" },
+                { name: { ka: "წიწილა ჩქმერული", en: "Chkmeruli Chicken", ru: "Цыпленок чкмерули" }, price: "30.00 ₾" },
+                { name: { ka: "წიწილა ბაჟე", en: "Chicken in Bazhe Sauce", ru: "Цыпленок в соусе баже" }, price: "35.00 ₾" },
+                { name: { ka: "ქათმის სუპი", en: "Chicken Soup", ru: "Куриный суп" }, price: "10.00 ₾" },
+                { name: { ka: "თევზი წვერა", en: "Barbel Fish", ru: "Рыба усач" }, price: "10.00 ₾" },
+                { name: { ka: "სოკო კეცზე", en: "Mushrooms on Ketsi", ru: "Грибы на кеци" }, price: "10.00 ₾" },
+                { name: { ka: "სულგუნი კეცზე", en: "Sulguni Cheese on Ketsi", ru: "Сулугуни на кеци" }, price: "15.00 ₾" },
+                { name: { ka: "სოკო სულგუნით", en: "Mushrooms with Sulguni", ru: "Грибы с сулугуни" }, price: "12.00 ₾" },
+                { name: { ka: "ფრი", en: "French Fries", ru: "Фри" }, price: "7.00 ₾" },
+                { name: { ka: "ხბოს ჩაშუშული კეცზე", en: "Veal Chashushuli on Ketsi", ru: "Телятина чашушули на кеци" }, price: "15.00 ₾" },
+                { name: { ka: "ღორის ჩაშუშული კეცზე", en: "Pork Chashushuli on Ketsi", ru: "Свинина чашушули на кеци" }, price: "12.00 ₾" },
+                { name: { ka: "ქაბაბი", en: "Kebab", ru: "Кебаб" }, price: "12.00 ₾" },
+                { name: { ka: "ხბოს მწვადი (350გრ)", en: "Veal BBQ (350g)", ru: "Шашлык из телятины (350г)" }, price: "20.00 ₾" },
+                { name: { ka: "ღორის მწვადი (350გრ)", en: "Pork BBQ (350g)", ru: "Шашлык из свинины (350г)" }, price: "12.00 ₾" },
+                { name: { ka: "ხბოს ნეკნი აჯიკით", en: "Veal Ribs with Ajika", ru: "Телячьи ребрышки с аджикой" }, price: "18.00 ₾" },
+                { name: { ka: "ოჯახური (ხბო)", en: "Ojakhuri (Veal)", ru: "Оджахури (телятина)" }, price: "15.00 ₾" },
+                { name: { ka: "მადამ ბოვარი", en: "Madame Bovary", ru: "Мадам Бовари" }, price: "20.00 ₾" },
+                { name: { ka: "ოჯახური (ღორი)", en: "Ojakhuri (Pork)", ru: "Оджахури (свинина)" }, price: "12.00 ₾" },
+                { name: { ka: "კუჭმაჭი", en: "Kutchmachi", ru: "Кучмачи" }, price: "12.00 ₾" }
+            ],
+            cold: [
+                { name: { ka: "ფხალის ასორტი", en: "Assorted Pkhali", ru: "Ассорти пхали" }, price: "15.00 ₾" },
+                { name: { ka: "მჟავის ასორტი", en: "Assorted Pickles", ru: "Ассорти солений" }, price: "12.00 ₾" },
+                { name: { ka: "ჯონჯოლი ნიგვზით", en: "Dzhonjoli with Walnuts", ru: "Джонджоли с орехами" }, price: "8.00 ₾" },
+                { name: { ka: "ბაჟე", en: "Bazhe Sauce", ru: "Соус баже" }, price: "5.00 ₾" },
+                { name: { ka: "ტყემალი", en: "Tkemali Sauce", ru: "Ткемали" }, price: "2.00 ₾" },
+                { name: { ka: "საწებელი", en: "Satsebeli Sauce", ru: "Сацебели" }, price: "2.00 ₾" },
+                { name: { ka: "ყველი იმერული", en: "Imeretian Cheese", ru: "Имеретинский сыр" }, price: "7.00 ₾" },
+                { name: { ka: "სულგუნი", en: "Sulguni Cheese", ru: "Сыр сулугуни" }, price: "15.00 ₾" },
+                { name: { ka: "ყველის ასორტი", en: "Assorted Cheese", ru: "Сырное ассорти" }, price: "15.00 ₾" },
+                { name: { ka: "სულგუნი ნადუღით", en: "Sulguni with Nadughi", ru: "Сулугуни с надуги" }, price: "6.00 ₾" },
+                { name: { ka: "კიტრი და პომიდვრის სალათა", en: "Cucumber & Tomato Salad", ru: "Салат из огурцов и помидоров" }, price: "5.00 ₾" },
+                { name: { ka: "კიტრი და პომიდვრის სალათა ნიგვზით", en: "Cucumber & Tomato Salad with Walnuts", ru: "Салат из огурцов и помидоров с орехами" }, price: "8.00 ₾" },
+                { name: { ka: "ცეზარი ქათმის", en: "Chicken Caesar Salad", ru: "Цезарь с курицей" }, price: "15.00 ₾" },
+                { name: { ka: "ქათმის სალათა", en: "Chicken Salad", ru: "Куриный салат" }, price: "12.00 ₾" },
+                { name: { ka: "ბადრიჯანი ნიგვზით", en: "Eggplant with Walnuts", ru: "Баклажаны с орехами" }, price: "10.00 ₾" }
+            ],
+            pastry: [
+                { name: { ka: "ხაჭაპური იმერული", en: "Imeretian Khachapuri", ru: "Имеретинский хачапури" }, price: "12.00 ₾" },
+                { name: { ka: "ხაჭაპური საფირმო", en: "Signature Khachapuri", ru: "Фирменный хачапури" }, price: "17.00 ₾" },
+                { name: { ka: "ხაჭაპური მეგრული", en: "Megrelian Khachapuri", ru: "Мегрельский хачапури" }, price: "15.00 ₾" },
+                { name: { ka: "აჭარული ხაჭაპური", en: "Adjarian Khachapuri", ru: "Аджарский хачапури" }, price: "10.00 ₾" },
+                { name: { ka: "ლობიანი", en: "Lobiani", ru: "Лобиани" }, price: "10.00 ₾" },
+                { name: { ka: "კუბდარი", en: "Kubdari", ru: "Кубдари" }, price: "10.00 ₾" },
+                { name: { ka: "პიცა", en: "Pizza", ru: "Пицца" }, price: "15.00 ₾" },
+                { name: { ka: "პიცა სულგუნით", en: "Pizza with Sulguni", ru: "Пицца с сулугуни" }, price: "20.00 ₾" },
+                { name: { ka: "მჭადი", en: "Mchadi (Cornbread)", ru: "Мчади" }, price: "1.50 ₾" },
+                { name: { ka: "ხინკალი", en: "Khinkali", ru: "Хинкали" }, price: "1.50 ₾" }
+            ],
+            drinks: [
+                { name: { ka: "თურქული ყავა", en: "Turkish Coffee", ru: "Турецкий кофе" }, price: "2.00 ₾" },
+                { name: { ka: "ხსნადი ყავა", en: "Instant Coffee", ru: "Растворимый кофе" }, price: "2.00 ₾" },
+                { name: { ka: "ჩაი (თითო)", en: "Tea (per cup)", ru: "Чай (порция)" }, price: "2.00 ₾" },
+                { name: { ka: "ჩაი (ჩაიდანით)", en: "Tea (pot)", ru: "Чай (чайник)" }, price: "6.00 ₾" },
+                { name: { ka: "ლიმონათი", en: "Lemonade", ru: "Лимонад" }, price: "2.00 ₾" },
+                { name: { ka: "ბორჯომი", en: "Borjomi Mineral Water", ru: "Боржоми" }, price: "2.50 ₾" },
+                { name: { ka: "წყალი (ბაკურიანი)", en: "Bakuriani Water", ru: "Вода Бакуриани" }, price: "1.00 ₾" },
+                { name: { ka: "კომპოტი", en: "Compote", ru: "Компот" }, price: "10.00 ₾" },
+                { name: { ka: "ნატურალური წვენი", en: "Natural Juice", ru: "Натуральный сок" }, price: "9.00 ₾" },
+                { name: { ka: "ლიმონათი 'ბორჯომი' (მსხალით)", en: "Borjomi Lemonade (Pear)", ru: "Лимонад Боржоми (груша)" }, price: "4.00 ₾" },
+                { name: { ka: "ლიმონათი 'ბორჯომი' (ფორთოხლით)", en: "Borjomi Lemonade (Orange)", ru: "Лимонад Боржоми (апельсин)" }, price: "4.00 ₾" },
+                { name: { ka: "ლიმონათი 'ბორჯომი' (ესტრაგონით)", en: "Borjomi Lemonade (Tarragon)", ru: "Лимонад Боржоми (тархун)" }, price: "4.00 ₾" },
+                { name: { ka: "ლიმონათი 'ბორჯომი' (ლიმონით)", en: "Borjomi Lemonade (Lemon)", ru: "Лимонад Боржоми (лимон)" }, price: "4.00 ₾" }
+            ],
+            alcohol: [
+                { name: { ka: "ღვინო (1ლ)", en: "Wine (1L)", ru: "Вино (1л)" }, price: "15.00 - 25.00 ₾" },
+                { name: { ka: "კონიაკი (50მლ)", en: "Cognac (50ml)", ru: "Коньяк (50мл)" }, price: "3.50 - 18.00 ₾" },
+                { name: { ka: "არაყი (50მლ)", en: "Vodka (50ml)", ru: "Водка (50мл)" }, price: "2.50 - 4.00 ₾" },
+                { name: { ka: "ვისკი (50მლ)", en: "Whiskey (50ml)", ru: "Виски (50мл)" }, price: "6.00 - 14.00 ₾" },
+                { name: { ka: "მარტინი (50მლ)", en: "Martini (50ml)", ru: "Мартини (50мл)" }, price: "10.00 ₾" },
+                { name: { ka: "ლუდი (ჩამოსასხმელი)", en: "Draft Beer", ru: "Пиво разливное" }, price: "2.50 ₾" },
+                { name: { ka: "ლუდი (ბოთლით)", en: "Bottled Beer", ru: "Пиво бутылочное" }, price: "5.00 - 6.00 ₾" },
+                { name: { ka: "ჩაჩა (50მლ)", en: "Chacha (50ml)", ru: "Чача (50мл)" }, price: "3.50 ₾" }
+            ]
+        };
+
+        const translations = {
+            ka: {
+                menu: "მენიუ", info: "ინფორმაცია", contact: "კონტაქტი",
+                heroTitle: "რესტორანი ნექტარი",
+                heroDesc: "აღმოაჩინეთ ქართული ტრადიციული სამზარეულოს უბადლო გემოები და გამორჩეული გარემო წყალტუბოში.",
+                heroBtn: "მენიუს ნახვა",
+                menuHeading: "ჩვენი მენიუ",
+                catHot: "ცხელი კერძები", catCold: "ცივი კერძები", catPastry: "ცომეული", catDrinks: "უალკოჰოლო სასმელები", catAlcohol: "ალკოჰოლური სასმელები",
+                hoursTitle: "სამუშაო საათები", hoursText: "ყოველ დღე<br>დილის 10:00 - საღამოს 11:00",
+                addressTitle: "მისამართი", addressText: "8JG2+R7X, წყალტუბო", mapLink: "Google Maps-ზე ნახვა",
+                contactTitle: "დაგვიკავშირდით"
+            },
+            en: {
+                menu: "Menu", info: "Information", contact: "Contact",
+                heroTitle: "Restaurant Nektari",
+                heroDesc: "Discover the peerless flavors of traditional Georgian cuisine and an exceptional atmosphere in Tskaltubo.",
+                heroBtn: "View Menu",
+                menuHeading: "Our Menu",
+                catHot: "Hot Dishes", catCold: "Cold Dishes", catPastry: "Pastry", catDrinks: "Non-Alcoholic Drinks", catAlcohol: "Alcoholic Drinks",
+                hoursTitle: "Working Hours", hoursText: "Everyday<br>10:00 AM - 11:00 PM",
+                addressTitle: "Address", addressText: "8JG2+R7X, Tskaltubo", mapLink: "View on Google Maps",
+                contactTitle: "Contact Us"
+            },
+            ru: {
+                menu: "Меню", info: "Информация", contact: "Контакты",
+                heroTitle: "Ресторан Nektari",
+                heroDesc: "Откройте для себя непревзойденный вкус традиционной грузинской кухни и исключительную атмосферу в Цхалтубо.",
+                heroBtn: "Смотреть меню",
+                menuHeading: "Наше Меню",
+                catHot: "Горячие блюда", catCold: "Холодные блюда", catPastry: "Выпечка", catDrinks: "Безалкогольные напитки", catAlcohol: "Алкогольные напитки",
+                hoursTitle: "Часы работы", hoursText: "Каждый день<br>с 10:00 до 23:00",
+                addressTitle: "Адрес", addressText: "8JG2+R7X, Цхалтубо", mapLink: "Посмотреть на Google Maps",
+                contactTitle: "Свяжитесь с нами"
+            }
+        };
+
+        let currentLang = 'ka';
+        let currentCat = 'hot';
+
+        function renderMenu(category) {
+            currentCat = category;
+            const grid = document.getElementById('menuGrid');
+            grid.innerHTML = '';
+            menuData[category].forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'menu-item';
+                div.innerHTML = `<span class="item-name">${item.name[currentLang]}</span><span class="item-price">${item.price}</span>`;
+                grid.appendChild(div);
+            });
+        }
+
+        function filterCategory(cat) {
+            document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderMenu(cat);
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            document.querySelector('.nav-menu-text').innerText = translations[lang].menu;
+            document.querySelector('.nav-menu-info').innerText = translations[lang].info;
+            document.querySelector('.nav-menu-contact').innerText = translations[lang].contact;
+            document.querySelector('.hero-title').innerText = translations[lang].heroTitle;
+            document.querySelector('.hero-desc').innerText = translations[lang].heroDesc;
+            document.querySelector('.hero-btn').innerText = translations[lang].heroBtn;
+            document.querySelector('.menu-heading').innerText = translations[lang].menuHeading;
+            document.querySelectorAll('.cat-btn')[0].innerText = translations[lang].catHot;
+            document.querySelectorAll('.cat-btn')[1].innerText = translations[lang].catCold;
+            document.querySelectorAll('.cat-btn')[2].innerText = translations[lang].catPastry;
+            document.querySelectorAll('.cat-btn')[3].innerText = translations[lang].catDrinks;
+            document.querySelectorAll('.cat-btn')[4].innerText = translations[lang].catAlcohol;
+            document.querySelector('.hours-title').innerText = translations[lang].hoursTitle;
+            document.querySelector('.hours-title').nextElementSibling.innerHTML = translations[lang].hoursText;
+            document.querySelector('.address-title').innerText = translations[lang].addressTitle;
+            document.querySelector('.map-link').innerHTML = translations[lang].mapLink + ' <i class="fas fa-external-link-alt"></i>';
+            document.querySelector('.contact-title').innerText = translations[lang].contactTitle;
+            renderMenu(currentCat);
+        }
+        renderMenu('hot');
+    </script>
+</body>
+</html>
